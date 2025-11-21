@@ -19,12 +19,15 @@ func _process(delta):
 		velocity.x += 1
 	if Input.is_action_pressed("move_left"):
 		velocity.x -= 1
+		
+	velocity.y += get_gravity() * delta;
 	
 	if velocity.length() > 0:
 		velocity = velocity.normalized() * speed
 		$AnimatedSprite.play()
-		
+	
 	var newPosition = position + velocity * delta
-	newPosition.x = clamp(newPosition.x, 0, screen_size.x)
-	newPosition.y = clamp(newPosition.y, 0, screen_size.y)
+	newPosition.x = clamp(newPosition.x, 30, screen_size.x-30)
+	newPosition.y = clamp(newPosition.y, 30, screen_size.y-30)
+	print(newPosition.y)
 	position = newPosition
