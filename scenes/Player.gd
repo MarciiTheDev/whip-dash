@@ -27,8 +27,7 @@ func _process(delta):
 	
 	var newVelocity = Vector2.ZERO
 	if Input.is_action_pressed("hold_jump") and not jump_lock:
-		if cursorPositionOrigin == Vector2.ZERO:
-			cursorPositionOrigin = cursorPositionCurent
+		cursorPositionOrigin = cursorPositionCurent
 		
 		getPosition()
 		var newDrag = Vector2.ZERO
@@ -50,7 +49,6 @@ func _process(delta):
 	
 	if jump_lock and jump_duration_passed >= jump_duration:
 		jump_duration_passed = 0
-		cursorPositionOrigin = Vector2.ZERO
 		jump_lock = false
 	
 	if newVelocity.length() > 0:
@@ -66,7 +64,7 @@ func getPosition():
 		var axis_y = Input.get_joy_axis(0, JOY_AXIS_1)
 		var speed = 300
 		
-		cursorPositionCurent = Vector2(axis_x * 300, axis_y * 300)
+		cursorPositionCurent += Vector2(axis_x * 300, axis_y * 300)
 	
 func _physics_process(delta):
 	velocity.y += 10000 * delta
@@ -75,7 +73,4 @@ func _physics_process(delta):
 		if(abs(collision_info.get_angle()) < 5 and GlobalValues.Stammina < 1):
 			GlobalValues.Stammina += 0.005
 		velocity = velocity.bounce(collision_info.get_normal())
-<<<<<<< HEAD
 
-=======
->>>>>>> adf54972f1f3bad8814d1d69f79683e024f1b66f

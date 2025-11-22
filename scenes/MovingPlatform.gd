@@ -5,6 +5,7 @@ var movingRight=true
 
 var originalPosition:=Vector2.ZERO
 export var endPosition=1
+export var movmentSpeed=5
 
 func _ready():
 	var target = get_node_or_null(targetPath)
@@ -22,12 +23,13 @@ func _process(delta):
 		if movingRight:
 			if position.x != originalPosition.x+endPosition*50 && movingRight	:
 				print("moving right")
-				position.x+=(endPosition*50/abs(endPosition*50))*5
+				position.x+=(endPosition*50/abs(endPosition*50))*movmentSpeed
 			else:
 				movingRight=false
 		else:
-			if position.x != originalPosition.x*50 && movingRight	:
+			print(position.x,originalPosition.x)
+			if position.x != originalPosition.x && !movingRight	:
 				print("moving left")
-				position.x-=(endPosition*50/abs(endPosition*50))*5
+				position.x-=(endPosition*50/abs(endPosition*50))*movmentSpeed
 			else:
 				movingRight=true
