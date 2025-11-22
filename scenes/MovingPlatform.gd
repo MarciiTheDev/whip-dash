@@ -3,8 +3,13 @@ export(NodePath) var targetPath
 var moving=false
 var movingRight=true
 
+var originalPosition:=Vector2.ZERO
+export var endPosition=1
+
 func _ready():
-	pass # Replace with function body.
+	var target = get_node_or_null(targetPath)
+	if target :
+		target.connect("body_entered", self, "_on_button_body_entered")
 
 func _on_button_body_entered(body: Node) -> void:
 	if body is KinematicBody2D:
@@ -12,3 +17,17 @@ func _on_button_body_entered(body: Node) -> void:
 		moving=true
 		
 		
+func _process(delta):
+	if moving: 
+		if movingRight:
+			if position.x != originalPosition.x+endPosition*50 && movingRight	:
+				print("moving right")
+				position.x+=(endPosition*50/abs(endPosition*50))*5
+			else:
+				movingRight=false
+		else:
+			if position.x != originalPosition.x*50 && movingRight	:
+				print("moving left")
+				position.x-=(endPosition*50/abs(endPosition*50))*5
+			else:
+				movingRight=true

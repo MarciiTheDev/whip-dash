@@ -18,7 +18,5 @@ func _on_button_body_entered(body: Node) -> void:
 	
 func _process(delta):
 	if fall:
-
 		if position.y != originalPosition.y+endPosition*50:
-			print("works here too")
 			position.y+=(endPosition*50/abs(endPosition*50))*5

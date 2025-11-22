@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://tilesets/LevelGenerator.tres" type="TileSet" id=1]
 [ext_resource path="res://img/backgrounds/Pink.png" type="Texture" id=2]
@@ -6,6 +6,7 @@
 [ext_resource path="res://scenes/UI_Holder.tscn" type="PackedScene" id=4]
 [ext_resource path="res://scenes/Button.tscn" type="PackedScene" id=5]
 [ext_resource path="res://scenes/FallingPlatform.gd" type="Script" id=6]
+[ext_resource path="res://scenes/MovingPlatform.gd" type="Script" id=7]
 
 [node name="GameScene" type="Node2D"]
 
@@ -15,7 +16,7 @@ position = Vector2( 911, 496 )
 texture = ExtResource( 2 )
 
 [node name="Player" parent="." instance=ExtResource( 3 )]
-position = Vector2( 2079, -25 )
+position = Vector2( 3742, -53 )
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 current = true
@@ -36,6 +37,9 @@ tile_data = PoolIntArray( -720867, 9, 0, -720866, 9, 0, -720865, 9, 0, -720864, 
 [node name="Button" parent="Tiles/TileMap2" instance=ExtResource( 5 )]
 position = Vector2( 888, -24 )
 
+[node name="Button2" parent="Tiles/TileMap2" instance=ExtResource( 5 )]
+position = Vector2( 1576, -24 )
+
 [node name="FallingPlatform" type="TileMap" parent="Tiles"]
 scale = Vector2( 2.5, 2.5 )
 tile_set = ExtResource( 1 )
@@ -46,3 +50,14 @@ tile_data = PoolIntArray( -327619, 1073741830, 0, -327618, -1610612735, 0, -3276
 script = ExtResource( 6 )
 targetPath = NodePath("../TileMap2/Button")
 endPosition = 11
+
+[node name="MovingPlatform" type="TileMap" parent="Tiles"]
+scale = Vector2( 2.5, 2.5 )
+tile_set = ExtResource( 1 )
+cell_size = Vector2( 16, 16 )
+cell_custom_transform = Transform2D( 0, 0, 0, 0, 0, 0 )
+format = 1
+tile_data = PoolIntArray( -65434, 31, 0, -65433, 4, 0, -65432, 32, 0, 102, 7, 0, 103, 1073741860, 0, 104, 8, 0 )
+script = ExtResource( 7 )
+targetPath = NodePath("../TileMap2/Button2")
+endPosition = 5
