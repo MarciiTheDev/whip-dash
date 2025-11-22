@@ -79,22 +79,22 @@ func getPosition():
 		cursorPositionCurent += Vector2(axis_x * 300, axis_y * 300)
 	
 func _physics_process(delta):
+	velocity.y += 8000 * delta * gravitation
+	velocity.x += speed * moveX * delta
 
-	velocity.y += 10000 * delta * gravitation
-	velocity.x+=10000*delta*moveX
+	velocity = move_and_slide(velocity, Vector2.UP)
 
-	velocity=move_and_slide(velocity ,Vector2.UP)
 	if is_on_floor():
-		if ( GlobalValues.Stammina < 1):
+		gravitation = 1.0
+		if GlobalValues.Stammina < 1:
 			GlobalValues.Stammina += 0.005
-			gravitation=1
 	else:
-		gravitation+=0.1
-		print("Not on GRound")
-		
+		gravitation += 0.05   # ramp gravity more gently
+		print("Not on Ground")
+
 	for i in range(get_slide_count()):
 		var collision_info = get_slide_collision(i)
-		collision(collision_info)		
+		collision(collision_info)	
 
 
 
