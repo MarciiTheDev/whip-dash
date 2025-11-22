@@ -15,7 +15,7 @@ position = Vector2( 911, 496 )
 texture = ExtResource( 2 )
 
 [node name="Player" parent="." instance=ExtResource( 3 )]
-position = Vector2( 1647, 965 )
+position = Vector2( 2079, -25 )
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 current = true
@@ -45,3 +45,4 @@ format = 1
 tile_data = PoolIntArray( -327619, 1073741830, 0, -327618, -1610612735, 0, -327617, -1610612735, 0, -327616, -1610612735, 0, -327615, -1610612735, 0, -327614, -1610612735, 0, -327613, -1610612735, 0, -327612, -1610612735, 0, -327611, -1610612735, 0, -327610, -1610612735, 0, -327609, -1610612735, 0, -327608, -1610612735, 0, -327607, -1610612735, 0, -327606, -1610612735, 0, -327605, -1610612735, 0, -327604, -1610612735, 0, -327603, -1610612735, 0, -327602, -536870906, 0 )
 script = ExtResource( 6 )
 targetPath = NodePath("../TileMap2/Button")
+endPosition = -10
