@@ -7,6 +7,7 @@ extends KinematicBody2D
 export var speed = 400
 export var jump_power = 800
 export var jump_duration = 0.5
+export var stamina_cost = 20
 var velocity = Vector2.ZERO
 var screen_size
 var jump_multiplier
@@ -28,22 +29,16 @@ func _process(delta):
 	if Input.is_action_pressed("hold_jump") and not jump_lock:
 		if cursorPositionOrigin == Vector2.ZERO:
 			cursorPositionOrigin = cursorPositionCurent
-		var pol
-		if (cursorPositionOrigin.x - cursorPositionCurent.x + cursorPositionOrigin.y - cursorPositionCurent.y) > 0:
-			pol = 1
-		else:
-			pol = -1
-		jump_multiplier = pol * clamp(sqrt(pow(cursorPositionOrigin.x - cursorPositionCurent.x, 2) + pow(cursorPositionOrigin.y - get_viewport().get_mouse_position().y, 2)), -300, 300) / 300
-	if Input.is_action_just_released("hold_jump") and not jump_lock:
+	if Input.is_action_just_released("hold_jump") and not jump_lock and GlobalValues.Stammina > 0:
 		jump_lock = true
 		getPosition()
+		var jump_multiplier = clamp(sqrt(pow(cursorPositionOrigin.x - cursorPositionCurent.x, 2) + pow(cursorPositionOrigin.y - cursorPositionCurent.y, 2)), -300, 300) / 300
+		GlobalValues.Stammina -= jump_multiplier * (stamina_cost / 100.0)
 	
 	if jump_lock and jump_duration_passed < jump_duration:
-		print((clamp(cursorPositionOrigin.x - cursorPositionCurent.x, -300, 300) / 300) * (1 - jump_duration_passed/jump_duration))
 		newVelocity.x += (clamp(cursorPositionOrigin.x - cursorPositionCurent.x, -300, 300) / 300)
 		newVelocity.y += (clamp(cursorPositionOrigin.y - cursorPositionCurent.y, -300, 300) / 300)
-		newVelocity = newVelocity.normalized() * jump_power  * (1 - jump_duration_passed/jump_duration)
-		print(newVelocity)
+		newVelocity *= jump_power  * (1 - jump_duration_passed/jump_duration)
 		jump_duration_passed += delta
 	
 	if jump_lock and jump_duration_passed >= jump_duration:
@@ -67,10 +62,13 @@ func getPosition():
 		
 		cursorPositionCurent = controller_cursor
 	
-	
-	
 func _physics_process(delta):
 	velocity.y += 8000 * delta
 	var collision_info = move_and_collide(velocity * delta)
 	if collision_info:
+		print("COLISSION")
+		if(abs(collision_info.get_angle()) < 5 and GlobalValues.Stammina < 1):
+			GlobalValues.Stammina += 0.001
 		velocity = velocity.bounce(collision_info.get_normal())
+	else:
+		print("NO COLISSION")
