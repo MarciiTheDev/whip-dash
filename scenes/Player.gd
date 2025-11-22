@@ -25,7 +25,7 @@ func _process(delta):
 		newVelocity.x += 1
 	if Input.is_action_pressed("move_left"):
 		newVelocity.x -= 1
-	if Input.is_action_pressed("jump_ctrl") and not jump_lock:
+	if Input.is_action_pressed("hold_jump") and not jump_lock:
 		if mouse_origin == Vector2.ZERO:
 			mouse_origin = get_viewport().get_mouse_position()
 		var pol
@@ -34,7 +34,7 @@ func _process(delta):
 		else:
 			pol = -1
 		jump_multiplier = pol * clamp(sqrt(pow(mouse_origin.x - get_viewport().get_mouse_position().x, 2) + pow(mouse_origin.y - get_viewport().get_mouse_position().y, 2)), -300, 300) / 300
-	if Input.is_action_just_released("jump_ctrl") and not jump_lock:
+	if Input.is_action_just_released("hold_jump") and not jump_lock:
 		jump_lock = true
 	
 	if jump_lock and jump_duration_passed < jump_duration:
