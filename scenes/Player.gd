@@ -32,6 +32,7 @@ func _process(delta):
 	var newVelocity = Vector2.ZERO
 	if Input.is_action_pressed("hold_jump") and not jump_lock:
 		cursorPositionOrigin = cursorPositionCurent
+		gravitation = 1
 		
 		getPosition()
 		var newDrag = Vector2.ZERO
@@ -79,7 +80,7 @@ func getPosition():
 	
 func _physics_process(delta):
 
-	velocity.y += 10000 * delta*gravitation
+	velocity.y += 10000 * delta * gravitation
 	velocity.x+=10000*delta*moveX
 
 	velocity=move_and_slide(velocity ,Vector2.UP)
