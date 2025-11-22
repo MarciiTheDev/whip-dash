@@ -29,3 +29,7 @@ func _process(delta):
 		current_checkpoint = 4
 	if x > 3670 and current_checkpoint <= 4:
 		current_checkpoint = 5
+	if x > 5300 and current_checkpoint <= 5:
+		current_checkpoint = 6
+	if x > 6300 and current_checkpoint <= 6:
+		current_checkpoint = 7
