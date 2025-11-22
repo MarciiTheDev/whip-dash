@@ -34,7 +34,11 @@ func _process(delta):
 		getPosition()
 		var jump_multiplier = clamp(sqrt(pow(cursorPositionOrigin.x - cursorPositionCurent.x, 2) + pow(cursorPositionOrigin.y - cursorPositionCurent.y, 2)), -300, 300) / 300
 		GlobalValues.Stammina -= jump_multiplier * (stamina_cost / 100.0)
-	
+		var newDrag = Vector2.ZERO
+		newDrag.x = clamp(cursorPositionOrigin.x - cursorPositionCurent.x, -300, 300) / 300
+		newDrag.y = clamp(cursorPositionOrigin.y - cursorPositionCurent.y, -300, 300) / 300
+		GlobalValues.DashDrag = newDrag
+		
 	if jump_lock and jump_duration_passed < jump_duration:
 		newVelocity.x += (clamp(cursorPositionOrigin.x - cursorPositionCurent.x, -300, 300) / 300)
 		newVelocity.y += (clamp(cursorPositionOrigin.y - cursorPositionCurent.y, -300, 300) / 300)
