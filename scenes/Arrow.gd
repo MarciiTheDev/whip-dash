@@ -12,6 +12,7 @@ func _ready():
 
 func _draw():
 	if GlobalValues.DashDrag != Vector2.ZERO:
+		print(GlobalValues.DashDrag)
 		draw_line(Vector2.ZERO, Vector2.ZERO + (-1) * GlobalValues.DashDrag * 100, Color.green, 10.0)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
