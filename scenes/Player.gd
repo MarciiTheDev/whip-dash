@@ -63,12 +63,12 @@ func getPosition():
 		cursorPositionCurent = controller_cursor
 	
 func _physics_process(delta):
-	velocity.y += 8000 * delta
+	velocity.y += 10000 * delta
 	var collision_info = move_and_collide(velocity * delta)
 	if collision_info:
 		print("COLISSION")
 		if(abs(collision_info.get_angle()) < 5 and GlobalValues.Stammina < 1):
-			GlobalValues.Stammina += 0.001
+			GlobalValues.Stammina += 0.005
 		velocity = velocity.bounce(collision_info.get_normal())
 	else:
 		print("NO COLISSION")
