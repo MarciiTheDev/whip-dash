@@ -29,15 +29,18 @@ func _process(delta):
 	if Input.is_action_pressed("hold_jump") and not jump_lock:
 		if cursorPositionOrigin == Vector2.ZERO:
 			cursorPositionOrigin = cursorPositionCurent
-	if Input.is_action_just_released("hold_jump") and not jump_lock and GlobalValues.Stammina > 0:
-		jump_lock = true
+		
 		getPosition()
-		var jump_multiplier = clamp(sqrt(pow(cursorPositionOrigin.x - cursorPositionCurent.x, 2) + pow(cursorPositionOrigin.y - cursorPositionCurent.y, 2)), -300, 300) / 300
-		GlobalValues.Stammina -= jump_multiplier * (stamina_cost / 100.0)
 		var newDrag = Vector2.ZERO
 		newDrag.x = clamp(cursorPositionOrigin.x - cursorPositionCurent.x, -300, 300) / 300
 		newDrag.y = clamp(cursorPositionOrigin.y - cursorPositionCurent.y, -300, 300) / 300
 		GlobalValues.DashDrag = newDrag
+	if Input.is_action_just_released("hold_jump") and not jump_lock and GlobalValues.Stammina > 0:
+		jump_lock = true
+		
+		var jump_multiplier = clamp(sqrt(pow(cursorPositionOrigin.x - cursorPositionCurent.x, 2) + pow(cursorPositionOrigin.y - cursorPositionCurent.y, 2)), -300, 300) / 300
+		GlobalValues.Stammina -= jump_multiplier * (stamina_cost / 100.0)
+		
 		
 	if jump_lock and jump_duration_passed < jump_duration:
 		newVelocity.x += (clamp(cursorPositionOrigin.x - cursorPositionCurent.x, -300, 300) / 300)
@@ -62,17 +65,13 @@ func getPosition():
 		var axis_x = Input.get_joy_axis(0, JOY_AXIS_0)
 		var axis_y = Input.get_joy_axis(0, JOY_AXIS_1)
 		var speed = 300
-		controller_cursor += Vector2(axis_x, axis_y) * speed
 		
-		cursorPositionCurent = controller_cursor
+		cursorPositionCurent = Vector2(axis_x * 300, axis_y * 300)
 	
 func _physics_process(delta):
 	velocity.y += 10000 * delta
 	var collision_info = move_and_collide(velocity * delta)
 	if collision_info:
-		print("COLISSION")
 		if(abs(collision_info.get_angle()) < 5 and GlobalValues.Stammina < 1):
 			GlobalValues.Stammina += 0.005
 		velocity = velocity.bounce(collision_info.get_normal())
-	else:
-		print("NO COLISSION")
