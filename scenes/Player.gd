@@ -64,6 +64,7 @@ func getPosition():
 		var axis_y = Input.get_joy_axis(0, JOY_AXIS_1)
 		var speed = 300
 		controller_cursor += Vector2(axis_x, axis_y) * speed
+		
 		cursorPositionCurent = controller_cursor
 	
 	
