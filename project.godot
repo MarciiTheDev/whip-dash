@@ -14,6 +14,13 @@ config/name="Skibidi Tower"
 run/main_scene="res://scenes/LevelGenerator.tscn"
 config/icon="res://icon.png"
 
+[display]
+
+window/size/width=1920
+window/size/height=1080
+window/size/resizable=false
+window/size/fullscreen=true
+
 [gui]
 
 common/drop_mouse_on_gui_input_disabled=true

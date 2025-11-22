@@ -6,7 +6,9 @@
 [node name="GameScene" type="Node2D"]
 
 [node name="Pink" type="Sprite" parent="."]
-position = Vector2( 708, -68 )
+position = Vector2( 911, 496 )
 texture = ExtResource( 2 )
 
 [node name="LevelGenerator" parent="." instance=ExtResource( 1 )]
+position = Vector2( -349, -225 )
+scale = Vector2( 2.5, 2.5 )
