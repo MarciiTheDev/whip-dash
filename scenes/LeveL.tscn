@@ -231,6 +231,7 @@ tile_data = PoolIntArray( -327619, 1073741830, 0, -327618, -1610612735, 0, -3276
 script = ExtResource( 6 )
 targetPath = NodePath("../TileMap2/Button")
 endPosition = 11
+fallingSpeed = 5
 
 [node name="MovingPlatform" type="TileMap" parent="Tiles"]
 scale = Vector2( 2.5, 2.5 )
@@ -241,5 +242,5 @@ format = 1
 tile_data = PoolIntArray( -65434, 31, 0, -65433, 4, 0, -65432, 32, 0, 102, 7, 0, 103, 1073741860, 0, 104, 8, 0 )
 script = ExtResource( 7 )
 targetPath = NodePath("../TileMap2/Button2")
-endPosition = 5
+endPosition = 15
 movmentSpeed = 1
