@@ -11,16 +11,14 @@ script = ExtResource( 2 )
 
 [node name="Normal" type="Sprite" parent="."]
 texture = ExtResource( 1 )
-offset = Vector2( 21, 12 )
 region_enabled = true
 region_rect = Rect2( 16, 96, 16, 16 )
 
 [node name="Pressed" type="Sprite" parent="."]
 texture = ExtResource( 1 )
-offset = Vector2( 21, 12 )
 region_enabled = true
 region_rect = Rect2( 32, 96, 16, 16 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2( 21, 14 )
+position = Vector2( 0, 2 )
 shape = SubResource( 1 )
