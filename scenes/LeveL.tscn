@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://tilesets/LevelGenerator.tres" type="TileSet" id=1]
 [ext_resource path="res://img/backgrounds/Pink.png" type="Texture" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://scenes/Button.tscn" type="PackedScene" id=5]
 [ext_resource path="res://scenes/FallingPlatform.gd" type="Script" id=6]
 [ext_resource path="res://scenes/MovingPlatform.gd" type="Script" id=7]
+[ext_resource path="res://scenes/ProgressManager.gd" type="Script" id=8]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 158.5, 80 )
@@ -16,6 +17,11 @@ extents = Vector2( 158.5, 80 )
 [node name="Pink" type="Sprite" parent="."]
 visible = false
 position = Vector2( 911, 496 )
+texture = ExtResource( 2 )
+
+[node name="Pink2" type="Sprite" parent="."]
+position = Vector2( 2103, 684 )
+scale = Vector2( 3.62153, 2.72839 )
 texture = ExtResource( 2 )
 
 [node name="Player" parent="." instance=ExtResource( 3 )]
@@ -107,3 +113,7 @@ position = Vector2( 5558, -72 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tiles/InvisibleTriger"]
 position = Vector2( 563.5, -8 )
 shape = SubResource( 1 )
+
+[node name="ProgressManager" type="Node2D" parent="."]
+script = ExtResource( 8 )
+playerRef = NodePath("../Player")
