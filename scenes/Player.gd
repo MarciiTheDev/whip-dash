@@ -16,6 +16,10 @@ var jump_lock = false
 var cursorPositionCurent=Vector2.ZERO
 var cursorPositionOrigin = Vector2.ZERO
 var controller_cursor = Vector2.ZERO
+var moveX=0
+var moveY=0
+
+var gravitation=1
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -23,7 +27,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-
+	
 	
 	var newVelocity = Vector2.ZERO
 	if Input.is_action_pressed("hold_jump") and not jump_lock:
@@ -31,6 +35,8 @@ func _process(delta):
 		
 		getPosition()
 		var newDrag = Vector2.ZERO
+		
+
 		newDrag.x = clamp(cursorPositionOrigin.x - cursorPositionCurent.x, -300, 300) / 300
 		newDrag.y = clamp(cursorPositionOrigin.y - cursorPositionCurent.y, -300, 300) / 300
 		GlobalValues.DashDrag = newDrag
@@ -42,8 +48,12 @@ func _process(delta):
 		
 		
 	if jump_lock and jump_duration_passed < jump_duration:
-		newVelocity.x += (clamp(cursorPositionOrigin.x - cursorPositionCurent.x, -300, 300) / 300)
-		newVelocity.y += (clamp(cursorPositionOrigin.y - cursorPositionCurent.y, -300, 300) / 300)
+		
+		moveX = clamp(cursorPositionOrigin.x - cursorPositionCurent.x, -300, 300) / 300
+		moveY = clamp(cursorPositionOrigin.y - cursorPositionCurent.y, -300, 300) / 300
+		
+		newVelocity.x +=moveX
+		newVelocity.y +=moveY
 		newVelocity *= jump_power  * (1 - jump_duration_passed/jump_duration)
 		jump_duration_passed += delta
 	
@@ -53,6 +63,7 @@ func _process(delta):
 	
 	if newVelocity.length() > 0:
 		$AnimatedSprite.play()
+
 	
 	velocity = newVelocity
 	
@@ -67,13 +78,24 @@ func getPosition():
 		cursorPositionCurent += Vector2(axis_x * 300, axis_y * 300)
 	
 func _physics_process(delta):
-	velocity.y += 10000 * delta
-	var collision_info = move_and_collide(velocity * delta)
-	if collision_info:
-		collision(collision_info)
-		if(abs(collision_info.get_angle()) < 5 and GlobalValues.Stammina < 1):
+
+	velocity.y += 10000 * delta*gravitation
+	velocity.x+=10000*delta*moveX
+
+	velocity=move_and_slide(velocity ,Vector2.UP)
+	if is_on_floor():
+		if ( GlobalValues.Stammina < 1):
 			GlobalValues.Stammina += 0.005
-		velocity = velocity.bounce(collision_info.get_normal())
+			gravitation=1
+	else:
+		gravitation+=0.1
+		print("Not on GRound")
+		
+	for i in range(get_slide_count()):
+		var collision_info = get_slide_collision(i)
+		collision(collision_info)		
+
+
 
 func collision(collision_info: KinematicCollision2D):
 	if collision_info.collider.get("name") == "Spikes":

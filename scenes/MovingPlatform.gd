@@ -22,14 +22,12 @@ func _process(delta):
 	if moving: 
 		if movingRight:
 			if position.x != originalPosition.x+endPosition*50 && movingRight	:
-				print("moving right")
 				position.x+=(endPosition*50/abs(endPosition*50))*movmentSpeed
 			else:
 				movingRight=false
 		else:
 			print(position.x,originalPosition.x)
 			if position.x != originalPosition.x && !movingRight	:
-				print("moving left")
 				position.x-=(endPosition*50/abs(endPosition*50))*movmentSpeed
 			else:
 				movingRight=true
