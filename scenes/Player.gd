@@ -70,7 +70,11 @@ func _physics_process(delta):
 	velocity.y += 10000 * delta
 	var collision_info = move_and_collide(velocity * delta)
 	if collision_info:
+		collision(collision_info)
 		if(abs(collision_info.get_angle()) < 5 and GlobalValues.Stammina < 1):
 			GlobalValues.Stammina += 0.005
 		velocity = velocity.bounce(collision_info.get_normal())
 
+func collision(collision_info: KinematicCollision2D):
+	if collision_info.collider.get("name") == "Spikes":
+		position = Vector2.ZERO
