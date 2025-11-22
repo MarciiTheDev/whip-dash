@@ -13,4 +13,4 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	$StaminaBar.rect_size.x = GlobalValues.Stammina * 490
+	$StaminaBar/StaminaBar.rect_size.x = GlobalValues.Stammina * 490

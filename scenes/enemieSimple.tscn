@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://scenes/enemieSimple.gd" type="Script" id=1]
 [ext_resource path="res://img/EnemieSimple.png" type="Texture" id=2]
+[ext_resource path="res://scenes/EnemieHPBar.gd" type="Script" id=3]
 
 [sub_resource type="CircleShape2D" id=1]
 radius = 8.0
@@ -14,3 +15,14 @@ texture = ExtResource( 2 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource( 1 )
+disabled = true
+
+[node name="HPBar" type="Node2D" parent="."]
+script = ExtResource( 3 )
+
+[node name="StaminaBar" type="ColorRect" parent="HPBar"]
+margin_left = -9.0
+margin_top = -12.0
+margin_right = 9.0
+margin_bottom = -10.0
+color = Color( 0.639216, 0, 0, 1 )
