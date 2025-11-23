@@ -9,6 +9,7 @@ export var jump_power = 800
 export var jump_duration = 0.5
 export var stamina_cost = 20
 export var checkpoints: NodePath
+export var useStamina:=true
 var velocity = Vector2.ZERO
 var screen_size
 var jump_multiplier
@@ -48,8 +49,9 @@ func _process(delta):
 		if not GlobalValues.gameActive:
 			GlobalValues.gameActive = true
 		
-		var jump_multiplier = clamp(sqrt(pow(cursorPositionOrigin.x - cursorPositionCurent.x, 2) + pow(cursorPositionOrigin.y - cursorPositionCurent.y, 2)), -300, 300) / 300
-		GlobalValues.Stammina -= jump_multiplier * (stamina_cost / 100.0)
+		if useStamina:
+			var jump_multiplier = clamp(sqrt(pow(cursorPositionOrigin.x - cursorPositionCurent.x, 2) + pow(cursorPositionOrigin.y - cursorPositionCurent.y, 2)), -300, 300) / 300
+			GlobalValues.Stammina -= jump_multiplier * (stamina_cost / 100.0)
 		
 		
 	if jump_lock and jump_duration_passed < jump_duration:
