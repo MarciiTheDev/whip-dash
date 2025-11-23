@@ -15,16 +15,19 @@ var screen_size
 var jump_multiplier
 var jump_duration_passed = 0
 var jump_lock = false
-var cursorPositionCurent=Vector2.ZERO
+var cursorPositionCurent = Vector2.ZERO
 var cursorPositionOrigin = Vector2.ZERO
 var controller_cursor = Vector2.ZERO
 var moveX=0
 var moveY=0
+var lastDeath
 
 var gravitation=1
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	GlobalValues.deathCounter = 0
+	lastDeath = OS.get_unix_time()
 	screen_size = get_viewport_rect().size
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -108,5 +111,8 @@ func collision(collision_info: KinematicCollision2D):
 		respawn()
 
 func respawn():
-	var checkpoint = GlobalValues.Current_Checkpoint
-	position = get_node(checkpoints).get_child(checkpoint).get("position")
+	if OS.get_unix_time() - lastDeath >= 1:
+		var checkpoint = GlobalValues.Current_Checkpoint
+		position = get_node(checkpoints).get_child(checkpoint).get("position")
+		GlobalValues.deathCounter += 1
+		lastDeath = OS.get_unix_time()

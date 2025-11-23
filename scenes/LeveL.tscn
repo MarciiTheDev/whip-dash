@@ -155,3 +155,7 @@ position = Vector2( 5347, -26 )
 [node name="ProgressManager" type="Node2D" parent="."]
 script = ExtResource( 8 )
 playerRef = NodePath("../Player")
+backgroundRef0 = NodePath("../BgLayer")
+backgroundRef1 = NodePath("../Node2D/Pink")
+backgroundRef2 = NodePath("../Node2D/Pink2")
+backgroundRef3 = NodePath("../Node2D/Pink3")

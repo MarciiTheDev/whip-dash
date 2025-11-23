@@ -5,9 +5,11 @@ extends CanvasLayer
 # var a = 2
 # var b = "text"
 var lastTime = null
+var lastDeathCount = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	lastDeathCount = GlobalValues.deathCounter
 	pass # Replace with function body.
 
 
@@ -33,6 +35,8 @@ func _process(delta):
 				string += str(minutes) + ":"
 			else:
 				string += "0" + str(minutes) + ":"
+		else:
+			string += "00:"
 		if seconds >= 10:
 			string += str(seconds) + "."
 		else:
@@ -47,3 +51,12 @@ func _process(delta):
 				string += "00" + str(timeDiff)
 				
 		$Timer/Timer.text = string
+		
+	if lastDeathCount != GlobalValues.deathCounter:
+		lastDeathCount = GlobalValues.deathCounter
+		$DeathC/DeathC.text = "Deaths: " + str(lastDeathCount)
+		var tween = get_tree().create_tween()
+		tween.tween_property($DeathC/DeathC.get("custom_fonts/font"), "size", 62, 0.1)
+		tween.tween_property($DeathC/DeathC.get("custom_fonts/font"), "font_color", Color.red, 0.1)
+		tween.tween_property($DeathC/DeathC.get("custom_fonts/font"), "size", 42, 0.1)
+		tween.tween_property($DeathC/DeathC.get("custom_fonts/font"), "font_color", Color.white, 0.1)
