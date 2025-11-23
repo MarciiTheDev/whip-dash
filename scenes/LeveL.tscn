@@ -15,12 +15,7 @@ extents = Vector2( 158.5, 80 )
 [node name="GameScene" type="Node2D"]
 
 [node name="Pink" type="Sprite" parent="."]
-visible = false
-position = Vector2( 911, 496 )
-texture = ExtResource( 2 )
-
-[node name="Pink2" type="Sprite" parent="."]
-position = Vector2( 2103, 684 )
+position = Vector2( 3113, 1014 )
 scale = Vector2( 3.62153, 2.72839 )
 texture = ExtResource( 2 )
 
@@ -139,3 +134,4 @@ position = Vector2( 5347, -26 )
 [node name="ProgressManager" type="Node2D" parent="."]
 script = ExtResource( 8 )
 playerRef = NodePath("../Player")
+backgroundRef = NodePath("../Pink")
