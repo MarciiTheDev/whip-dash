@@ -32,3 +32,5 @@ frames = SubResource( 3 )
 [node name="Arrow" type="Node2D" parent="."]
 z_index = 1
 script = ExtResource( 3 )
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]

@@ -21,6 +21,10 @@ var controller_cursor = Vector2.ZERO
 var moveX=0
 var moveY=0
 var lastDeath
+var IsOnFloor = true
+
+var JumpSound = preload("res://sound/jump.mp3")
+var FloorHitSound = preload("res://sound/ground.mp3")
 
 var gravitation=1
 
@@ -48,6 +52,9 @@ func _process(delta):
 		GlobalValues.DashDrag = newDrag
 	if Input.is_action_just_released("hold_jump") and not jump_lock and GlobalValues.Stammina > 0:
 		jump_lock = true
+		JumpSound.set_loop(false)
+		$AudioStreamPlayer2D.stream = JumpSound
+		$AudioStreamPlayer2D.play()
 		
 		if not GlobalValues.gameActive:
 			GlobalValues.gameActive = true
@@ -95,9 +102,15 @@ func _physics_process(delta):
 
 	if is_on_floor():
 		gravitation = 1.0
+		if not IsOnFloor:
+			IsOnFloor = true
+			FloorHitSound.set_loop(false)
+			$AudioStreamPlayer2D.stream = FloorHitSound
+			$AudioStreamPlayer2D.play()
 		if GlobalValues.Stammina < 1:
 			GlobalValues.Stammina += 0.005
 	else:
+		IsOnFloor = false
 		gravitation += 0.05   # ramp gravity more gently
 		print("Not on Ground")
 
