@@ -45,6 +45,9 @@ func _process(delta):
 	if Input.is_action_just_released("hold_jump") and not jump_lock and GlobalValues.Stammina > 0:
 		jump_lock = true
 		
+		if not GlobalValues.gameActive:
+			GlobalValues.gameActive = true
+		
 		var jump_multiplier = clamp(sqrt(pow(cursorPositionOrigin.x - cursorPositionCurent.x, 2) + pow(cursorPositionOrigin.y - cursorPositionCurent.y, 2)), -300, 300) / 300
 		GlobalValues.Stammina -= jump_multiplier * (stamina_cost / 100.0)
 		

@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://tilesets/LevelGenerator.tres" type="TileSet" id=1]
-[ext_resource path="res://img/backgrounds/Pink.png" type="Texture" id=2]
+[ext_resource path="res://img/backgrounds/Bg2.png" type="Texture" id=2]
 [ext_resource path="res://scenes/Player.tscn" type="PackedScene" id=3]
 [ext_resource path="res://scenes/UI_Holder.tscn" type="PackedScene" id=4]
 [ext_resource path="res://scenes/Button.tscn" type="PackedScene" id=5]
@@ -35,8 +35,8 @@ scale = Vector2( 14.4896, 10.8395 )
 texture = ExtResource( 10 )
 
 [node name="BgLayer" type="Sprite" parent="."]
-position = Vector2( 3113, 1014 )
-scale = Vector2( 14.4722, 10.9136 )
+position = Vector2( 4018, 894 )
+scale = Vector2( 11.816, 6.95062 )
 z_index = -1
 texture = ExtResource( 11 )
 
@@ -155,4 +155,7 @@ position = Vector2( 5347, -26 )
 [node name="ProgressManager" type="Node2D" parent="."]
 script = ExtResource( 8 )
 playerRef = NodePath("../Player")
-backgroundRef = NodePath("../Node2D/Pink")
+backgroundRef0 = NodePath("../BgLayer")
+backgroundRef1 = NodePath("../Node2D/Pink")
+backgroundRef2 = NodePath("../Node2D/Pink2")
+backgroundRef3 = NodePath("../Node2D/Pink3")
