@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://tilesets/LevelGenerator.tres" type="TileSet" id=1]
 [ext_resource path="res://img/backgrounds/Pink.png" type="Texture" id=2]
@@ -8,16 +8,37 @@
 [ext_resource path="res://scenes/FallingPlatform.gd" type="Script" id=6]
 [ext_resource path="res://scenes/MovingPlatform.gd" type="Script" id=7]
 [ext_resource path="res://scenes/ProgressManager.gd" type="Script" id=8]
+[ext_resource path="res://img/backgrounds/Bg3.png" type="Texture" id=9]
+[ext_resource path="res://img/backgrounds/Bg4.png" type="Texture" id=10]
+[ext_resource path="res://img/backgrounds/BgLayer.png" type="Texture" id=11]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 158.5, 80 )
 
 [node name="GameScene" type="Node2D"]
 
-[node name="Pink" type="Sprite" parent="."]
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Pink" type="Sprite" parent="Node2D"]
 position = Vector2( 3113, 1014 )
-scale = Vector2( 3.62153, 2.72839 )
+scale = Vector2( 14.4896, 10.8395 )
 texture = ExtResource( 2 )
+
+[node name="Pink2" type="Sprite" parent="Node2D"]
+position = Vector2( 3113, 1014 )
+scale = Vector2( 14.4896, 10.8395 )
+texture = ExtResource( 9 )
+
+[node name="Pink3" type="Sprite" parent="Node2D"]
+position = Vector2( 3113, 1014 )
+scale = Vector2( 14.4896, 10.8395 )
+texture = ExtResource( 10 )
+
+[node name="BgLayer" type="Sprite" parent="."]
+position = Vector2( 3113, 1014 )
+scale = Vector2( 14.4722, 10.9136 )
+z_index = -1
+texture = ExtResource( 11 )
 
 [node name="Player" parent="." instance=ExtResource( 3 )]
 position = Vector2( 5347, -55 )
@@ -134,4 +155,4 @@ position = Vector2( 5347, -26 )
 [node name="ProgressManager" type="Node2D" parent="."]
 script = ExtResource( 8 )
 playerRef = NodePath("../Player")
-backgroundRef = NodePath("../Pink")
+backgroundRef = NodePath("../Node2D/Pink")
