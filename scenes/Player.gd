@@ -8,6 +8,7 @@ export var speed = 400
 export var jump_power = 800
 export var jump_duration = 0.5
 export var stamina_cost = 20
+export var checkpoints: NodePath
 var velocity = Vector2.ZERO
 var screen_size
 var jump_multiplier
@@ -97,7 +98,10 @@ func _physics_process(delta):
 		collision(collision_info)	
 
 
-
 func collision(collision_info: KinematicCollision2D):
 	if collision_info.collider.get("name") == "Spikes":
-		position = Vector2.ZERO
+		respawn()
+
+func respawn():
+	var checkpoint = GlobalValues.Current_Checkpoint
+	position = get_node(checkpoints).get_child(checkpoint).get("position")

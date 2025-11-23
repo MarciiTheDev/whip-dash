@@ -26,6 +26,7 @@ texture = ExtResource( 2 )
 
 [node name="Player" parent="." instance=ExtResource( 3 )]
 position = Vector2( 5347, -55 )
+checkpoints = NodePath("../Tiles/Checkpoints")
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 current = true
@@ -113,6 +114,27 @@ position = Vector2( 5558, -72 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tiles/InvisibleTriger"]
 position = Vector2( 563.5, -8 )
 shape = SubResource( 1 )
+
+[node name="Checkpoints" type="TileMap" parent="Tiles"]
+format = 1
+
+[node name="Checkpoint0" type="Node2D" parent="Tiles/Checkpoints"]
+position = Vector2( 39, 1014 )
+
+[node name="Checkpoint1" type="Node2D" parent="Tiles/Checkpoints"]
+position = Vector2( 1099, 726 )
+
+[node name="Checkpoint2" type="Node2D" parent="Tiles/Checkpoints"]
+position = Vector2( 1740, 1051 )
+
+[node name="Checkpoint3" type="Node2D" parent="Tiles/Checkpoints"]
+position = Vector2( 2012, -34 )
+
+[node name="Checkpoint4" type="Node2D" parent="Tiles/Checkpoints"]
+position = Vector2( 3712, -34 )
+
+[node name="Checkpoint5" type="Node2D" parent="Tiles/Checkpoints"]
+position = Vector2( 5347, -26 )
 
 [node name="ProgressManager" type="Node2D" parent="."]
 script = ExtResource( 8 )

@@ -18,7 +18,6 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	var x = get_node(playerRef).get("position").x
-	print(x)
 	if x > 1100 and current_checkpoint <= 0:
 		current_checkpoint = 1
 	if x > 1600 and current_checkpoint <= 1:
@@ -27,9 +26,8 @@ func _process(delta):
 		current_checkpoint = 3
 	if x > 3670 and current_checkpoint <= 3:
 		current_checkpoint = 4
-	if x > 3670 and current_checkpoint <= 4:
+	if x > 5300 and current_checkpoint <= 4:
 		current_checkpoint = 5
-	if x > 5300 and current_checkpoint <= 5:
+	if x > 6300 and current_checkpoint <= 5:
 		current_checkpoint = 6
-	if x > 6300 and current_checkpoint <= 6:
-		current_checkpoint = 7
+	GlobalValues.Current_Checkpoint = current_checkpoint
