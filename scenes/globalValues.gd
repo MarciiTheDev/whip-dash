@@ -6,3 +6,4 @@ var DashDrag:Vector2 = Vector2.ZERO
 var Current_Checkpoint:int = 0
 var gameActive:bool=false
 var deathCounter = 0
+var GameComplete = false

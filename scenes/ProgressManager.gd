@@ -62,4 +62,7 @@ func _process(delta):
 		current_checkpoint = 5
 	if x > 6300 and current_checkpoint <= 5:
 		current_checkpoint = 6
+	if x > 6500:
+		GlobalValues.GameComplete = true
+		GlobalValues.gameActive = false
 	GlobalValues.Current_Checkpoint = current_checkpoint
