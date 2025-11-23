@@ -9,6 +9,7 @@
 [node name="GameScene2" type="Node2D"]
 
 [node name="Pink" type="Sprite" parent="."]
+visible = false
 position = Vector2( 911, 496 )
 texture = ExtResource( 2 )
 
